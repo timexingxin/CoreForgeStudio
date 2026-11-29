@@ -5,15 +5,15 @@
     <strong>面向 Windows 台式机与游戏本的游戏帧率优化、系统底层调试、CPU / DDR5 内存超频、自动分核负压烤机与《永劫无间》全面优化工具</strong>
   </p>
   <p>
-    <code>v1.0.0</code> ·
+    <code>v1.1.0</code> ·
     <code>Windows 10 / 11 x64</code> ·
     <code>AMD &amp; Intel Desktop / Laptop</code>
   </p>
   <p>
-    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.0.0</strong></a> ·
+    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.1.0</strong></a> ·
     <a href="#快速上手教程">快速上手教程</a> ·
     <a href="#核心功能一览">核心功能一览</a> ·
-    <a href="#v100-下载与文件校验">下载与校验</a>
+    <a href="#v110-下载与文件校验">下载与校验</a>
   </p>
 </div>
 
@@ -38,7 +38,7 @@
 ### 2. 系统调试与安全护栏
 - **全流程 DryRun 差异预览**：每一项系统调优在写入前都会生成精确变更预览，改了哪项、原值是什么、目标值是什么一目了然。
 - **写前自动快照与一键回滚**：所有高敏感改动写入前均在本地归档快照，参数不适应时可随时一键还原到修改前状态，并支持在快照中心单条管理与清理。
-- **硬白名单防误伤护栏**：内置受保护服务与注册表防护清单，严格保护联网/Wi-Fi/加速器链、蓝牙音频、显卡驱动容器、主流反作弊（ACE / Vanguard / EAC / BE 等）与 AMD 双 CCD X3D 调度链。
+- **硬白名单防误伤护栏**：内置受保护服务与注册表防护清单，严格保护联网/Wi-Fi/加速器链、蓝牙音频、显卡驱动容器、浏览器凭据提权（`ElevationService`）、游戏平台与主流反作弊（Steam / Epic / GamingServices / ACE / Vanguard / EAC / BE 等）与 AMD 双 CCD X3D 调度链（支持对已误禁服务的一键恢复）；同步为游戏本补齐动态时钟续航护栏、网卡节能保留 WOL 等原有功能位与 Windows 家庭版 KMS 前置引导。
 
 ### 3. CPU 与 DDR5 内存超频
 - **CPU 体质摸底与安全分核 CO**：通过单物理核稳态采样与双源金核（硬件 CPPC + 摸底实测）定位金核顺位，提供一键安全分核负压推荐，防止金核在高频低载切核时触发黑屏重启。
@@ -73,11 +73,11 @@
 
 ---
 
-## v1.0.0 下载与文件校验
+## v1.1.0 下载与文件校验
 
-> 当前版本为 **`v1.0.0`**（首个公开发布版本），后续功能更新与优化版本将持续发布在 [Releases 页面](https://github.com/timexingxin/CoreForgeStudio/releases/latest)。
+> 当前最新版本为 **`v1.1.0`**，历史版本可在 [Releases 页面](https://github.com/timexingxin/CoreForgeStudio/releases) 查看。
 
 | 安装方式 | 文件名 | 大小 | 下载地址 | SHA-256 校验值 |
 |---|---|---|---|---|
-| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `153.44 MB` | [点击下载 v1.0.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.0.0/CoreForgeStudio-Setup-win-x64.exe) | `71D0B4A0AD0D3253CF3461A900066CDDE9744D6EBDB994EE4AA9F6FB458C0E8B` |
-| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `89.88 MB` | [点击下载 v1.0.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.0.0/CoreForgeStudio-Portable-win-x64.zip) | `39157679EDEABBB9A0071D198BF9229E02CF18C2A9B9E9801B6D32F0041CE8AE` |
+| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `153.46 MB` | [点击下载 v1.1.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Setup-win-x64.exe) | `58BFB5C565E0E51B8C4B6C428B8A141112CA34A36B49E26568481A981E1F9DB6` |
+| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `89.89 MB` | [点击下载 v1.1.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Portable-win-x64.zip) | `AF37805501F48E4A58D98E14CEE570A8D13CE82B9C30978DE66E614D21D811CD` |
