@@ -60,11 +60,11 @@
 ### 运行环境要求
 - **操作系统**：Windows 10（21H2 及以上）或 Windows 11（64 位 `x64`）
 - **运行权限**：需**以管理员身份运行**（程序启动时会自动申请提权以读写系统与硬件接口）
-- **界面组件**：Microsoft Edge **WebView2 Runtime**（Windows 11 系统默认自带）
+- **界面组件**：Microsoft Edge **WebView2 Runtime**（安装包与主程序已内置微软官方引导组件，精简版系统缺失时自动一键补齐并直接进入界面）
 - **可选底层驱动**：如需读取分核有效频率 / VID、使用 AMD SMU 实时调校或免进 BIOS 直写，建议配合签名驱动 **PawnIO**；如需本地自动烤机/压测，可将 `y-cruncher`、`TestMem5`、`PresentMon` 放入程序同级 `engines\` 目录或通过界面绑定外部目录。
 
 ### 四步上手流程
-1. **安装或解压运行**：下载下方的「单文件快速安装包」直接安装（已支持自动识别已有安装路径原位覆盖升级），或解压「绿色免安装压缩包」后以管理员身份运行 `CoreForge.Host.exe`。
+1. **安装或解压运行**：下载下方的「单文件快速安装包」直接安装（已支持自动识别已有安装路径原位覆盖升级，缺失 WebView2 自动补齐），或解压「绿色免安装压缩包」后以管理员身份运行 `CoreForge.Host.exe`。
 2. **整机防坑体检**：进入「总览看板」，点击右侧 **「一键全机体检」**，根据赛博防坑体检清单排查高延迟时钟、驱动覆盖层、后台占用或调度短板。
 3. **按需优化并保留快照**：在「系统调试」「核心调度（永劫无间专区）」「CPU 超频 / 内存调优」页面中，先预览改动项再执行应用；每次修改都会自动保存写前快照。
 4. **分核负压自动寻优与安全回滚**：进入「CPU 超频」页即可启动自动分核负压跑测；任何调优或超频参数若手感不合预期，均可在「快照」中心随时一键恢复。
@@ -79,5 +79,5 @@
 
 | 安装方式 | 文件名 | 大小 | 下载地址 | SHA-256 校验值 |
 |---|---|---|---|---|
-| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `157.23 MB` | [点击下载 v1.1.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Setup-win-x64.exe) | `359197BD7CF3BF4C85FDB5A3A07C93AAD351D06CDBE0ACDA809B5B08419A074F` |
-| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `93.62 MB` | [点击下载 v1.1.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Portable-win-x64.zip) | `B05C929C7B42A6EDD838DBF13E2A714205A5F7B4C924D4764B90F19478F71A0E` |
+| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `160.65 MB` | [点击下载 v1.1.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Setup-win-x64.exe) | `9D3B0B8FE274CD49186970730A26B588493F048C7D489833D205E2D768F4F845` |
+| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `95.28 MB` | [点击下载 v1.1.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Portable-win-x64.zip) | `5061816E621BFBC6CE7DEFC9E05E670E27CD4E772277DE6AECF50651FDC9C794` |
