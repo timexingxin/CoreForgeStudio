@@ -5,15 +5,16 @@
     <strong>面向 Windows 台式机与游戏本的游戏帧率优化、系统底层调试、CPU / DDR5 内存超频、自动分核负压烤机与《永劫无间》全面优化工具</strong>
   </p>
   <p>
-    <code>v1.1.0</code> ·
+    <code>v1.2.0</code> ·
     <code>Windows 10 / 11 x64</code> ·
     <code>AMD &amp; Intel Desktop / Laptop</code>
   </p>
   <p>
-    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.1.0</strong></a> ·
+    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.2.0</strong></a> ·
     <a href="#快速上手教程">快速上手教程</a> ·
+    <a href="#v120-更新亮点">v1.2.0 更新亮点</a> ·
     <a href="#核心功能一览">核心功能一览</a> ·
-    <a href="#v110-下载与文件校验">下载与校验</a>
+    <a href="#v120-下载与文件校验">下载与校验</a>
   </p>
 </div>
 
@@ -24,6 +25,15 @@
 ![CoreForge Studio 主页面总览](assets/overview.png)
 
 > 集成了**总览看板**、**赛博防坑体检清单**、**实时核心频率 / 负压与双轨防拉伸波形**以及**整机硬件档案**，开机即可直观掌握当前系统的性能与低延迟就绪状态。
+
+---
+
+## v1.2.0 更新亮点
+
+- **CPU 超频 FMax 基线修正与界效分离**：修复主板/CBS 预置正向频偏环境下写入 BIOS 导致的 `FMax` 基线双倍叠加与 `5,600 MHz` 错算，新增坏基线自动自愈与处理器官方加速上限包络校验；区分 BIOS `Auto` 与手动 `PBO Scalar`；右侧遥测明确分离 **「实时频偏」** 与 **「目标频偏」**；修复 `110%` 缩放及窄卡片下预设频率按钮文本截断问题。
+- **内嵌 `PawnIO v2.2.0.0` 全离线自愈与 `WebView2` 引导加固**：重构 `PawnIOLib.dll + Services\PawnIO` 双因素完整性校验，消除半残注册表/单文件造成的假阳性死锁；非 `0 / 3010` 安装退出码自动落回本地签名向导，UAC 取消即停不再重复弹下载框，明确区分就绪 / 需重启 / 需提权 / 校验未过提示，并避免总览页在非管理员或引擎未启动时误报驱动缺失。
+- **核心调度与内核隔离升级**：完善 `FlexCore V1–V9` 调度体验（含 `V7 主核专注` 单主力对齐与 `V9 满血追焦` 二梯队走廊免门槛开放）及 `Reserved CPU Sets` 内核级核心隔离、SMT 半拆核防呆告警。
+- **工程与版本门禁同步**：升级全栈与安装器程序集至 `1.2.0.0`，补充对应回归测试（`588 / 588` 全量单元测试通过）。
 
 ---
 
@@ -73,11 +83,11 @@
 
 ---
 
-## v1.1.0 下载与文件校验
+## v1.2.0 下载与文件校验
 
-> 当前最新版本为 **`v1.1.0`**，历史版本可在 [Releases 页面](https://github.com/timexingxin/CoreForgeStudio/releases) 查看。
+> 当前最新版本为 **`v1.2.0`**，历史版本可在 [Releases 页面](https://github.com/timexingxin/CoreForgeStudio/releases) 查看。
 
 | 安装方式 | 文件名 | 大小 | 下载地址 | SHA-256 校验值 |
 |---|---|---|---|---|
-| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `166.83 MB` | [点击下载 v1.1.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Setup-win-x64.exe) | `E81D35A4024B13AA15480D0E9FA0FAA74F29F5BAC20DD4804D57118C9A832B72` |
-| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.21 MB` | [点击下载 v1.1.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Portable-win-x64.zip) | `B36E5A2FF661CF5F86A5EA3FB52AA1C734B220F0DD841456A9DB1183B87816D0` |
+| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `166.83 MB` | [点击下载 v1.2.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.2.0/CoreForgeStudio-Setup-win-x64.exe) | `D09A6825CF3C241295E032DE10EBC17BF8BCD140AA0B4F8D1DD295C20A9C966B` |
+| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.21 MB` | [点击下载 v1.2.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.2.0/CoreForgeStudio-Portable-win-x64.zip) | `C9188C6008FCD4579F4DD6DD3E674FE7D63ECC10D59CA6EF8C9BF9BFD35BE8ED` |
