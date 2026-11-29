@@ -30,18 +30,18 @@
 ## 核心功能一览
 
 ### 1. 游戏帧率与低延迟优化
-- **高精度时钟常驻锁**：基于 `NtSetTimerResolution` 将系统计时器稳定锁定在 `0.500 ms` 级低抖动档位，支持开机启动及托盘后台常驻维持不释放。
-- **DWM 与 GPU 呈现链路调优**：优化 DWM 合成与显卡低延迟唤醒参数、减少多余后台唤醒，压低系统调用与画面呈现排队延迟。
+- **高精度时钟常驻锁**：基于 `NtSetTimerResolution` 将系统计时器稳定锁定在 `0.5000 ms`（`2000 Hz` 整除谐波）低抖动档位，支持开机启动及托盘后台常驻维持不释放。
+- **DWM 与 GPU 呈现链路调优**：优化 DWM 合成与显卡低延迟唤醒参数、关闭 PCIe ASPM（AC/DC 双态同步）与多余后台唤醒，压低系统调用与画面呈现排队延迟。
 - **鼠键外设零加速与驱动队列精简**：统一设置 1:1 零加速、`RawMouseThrottle` 节流清零、`mouclass / kbdclass` 输入队列与线程优先级调优，兼顾 4K/8K 高回报率鼠标与磁轴键盘手感。
 - **USB 防挂起与 PCIe 中断优化**：关闭 USB 电源/驱动选择性挂起，合理配置独显与 USB xHCI 控制器的高优先级 MSI 中断，同时精简高占用后台组件以提升平均帧与 1% Low。
 
 ### 2. 系统调试与安全护栏
 - **全流程 DryRun 差异预览**：每一项系统调优在写入前都会生成精确变更预览，改了哪项、原值是什么、目标值是什么一目了然。
 - **写前自动快照与一键回滚**：所有高敏感改动写入前均在本地归档快照，参数不适应时可随时一键还原到修改前状态，并支持在快照中心单条管理与清理。
-- **硬白名单防误伤护栏**：内置受保护服务与注册表防护清单，严格保护联网/Wi-Fi/加速器链、蓝牙音频、显卡驱动容器、浏览器凭据提权（`ElevationService`）、游戏平台与主流反作弊（Steam / Epic / GamingServices / ACE / Vanguard / EAC / BE 等）与 AMD 双 CCD X3D 调度链（支持对已误禁服务的一键恢复）；同步为游戏本补齐动态时钟续航护栏、网卡节能保留 WOL 等原有功能位与 Windows 家庭版 KMS 前置引导。
+- **硬白名单防误伤护栏**：内置受保护服务、反作弊与高回报率外设驱动白名单，严格保护联网/Wi-Fi/加速器链、蓝牙音频、显卡驱动容器与悬浮层、浏览器凭据提权（`ElevationService`）、游戏平台与主流反作弊（Steam / Epic / GamingServices / NeacClient / ACE / Vanguard / EAC / BE 等）及 AMD 双 CCD X3D 调度链。
 
 ### 3. CPU 与 DDR5 内存超频
-- **CPU 体质摸底与安全分核 CO**：通过单物理核稳态采样与双源金核（硬件 CPPC + 摸底实测）定位金核顺位，提供一键安全分核负压推荐，防止金核在高频低载切核时触发黑屏重启。
+- **CPU 体质摸底与分核 CO**：通过单物理核稳态采样与双源金核（硬件 CPPC + 摸底实测）定位金核顺位，支持按 CCD / 金核 / 弱核分组精细步进。
 - **CPU SMU 实时下发与固件直写**：支持 AMD Ryzen（含 `9800X3D`、`9955HX3D` 等 X3D 桌面/笔记本平台）SMU 实时调校与免进 BIOS 的 `AMD_ACPI` WMI 固件写入，支持 `Auto` 双路径复位与开机自动下发守护跨重启保持。
 - **DDR5 内存调优与防卡自检护栏**：支持 64 项主/副时序、供电电压与「猫娘内存超频」预设解析洗白，内置分频、颗粒 `tRFC1` 纳秒与 `FCLK / VSOC` 安全自检阻断及甜点档方案，并在烤机期间实时监测 WHEA 与温度红线即时熔断回退。
 
@@ -49,9 +49,9 @@
 - **5 阶段自动分核寻优**：依次执行基线测算、全核阶梯下探、逐核 1T/2T 精修、热态 VT3 压力复检与安全余量收敛，自动筛选适合日用稳态的分核 Curve Optimizer 方案。
 - **实时防时钟拉伸与崩溃续传**：烤机过程持续监测有效频率比、温度红线与处理器 WHEA 硬件报错（排除无关 PCIe AER 误报），遇异常自动收敛并在持久化票据中防连续盲目重启。
 
-### 5. 《永劫无间》全面优化专区
+### 5. 《永劫无间》全面优化与核心调度专区
 - **内核级核心隔离（Reserved CPU Sets）**：支持读取/修改并回读校验 `ReservedCpuSets`，提供单个逻辑处理器、完整物理核心、核心分组与自定义核心 4 种模式、SMT 半拆核防呆告警以及写前快照回滚。
-- **FlexCore 双源金核与反作弊协同**：自动排除引导保留核并结合硬件 CPPC + 摸底报告标识 1 基金核顺位；游戏核全部位于专属域时启用硬亲和，遇反作弊保护自动降级至公共金核池，并联动单游戏全屏优化（FSO）、31 项 `boot.config` 调优、NVAPI 双档案预设与 DX11 着色器预热。
+- **FlexCore V1–V9 多模调度规则与四维 IFEO**：内置 `V1–V9`（含 `V7 主核专注`、`V8 双星`、`V9 动态追焦满血`）智能选核与稳态线程绑定引擎，支持 CPU / GPU / 内存页 / I/O 四维启动优先级持久化与完整还原，联动单游戏全屏优化（FSO）、31 项 `boot.config` 调优、NVAPI 双档案预设与 DX11 着色器预热。
 
 ---
 
@@ -79,5 +79,5 @@
 
 | 安装方式 | 文件名 | 大小 | 下载地址 | SHA-256 校验值 |
 |---|---|---|---|---|
-| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `153.46 MB` | [点击下载 v1.1.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Setup-win-x64.exe) | `58BFB5C565E0E51B8C4B6C428B8A141112CA34A36B49E26568481A981E1F9DB6` |
-| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `89.89 MB` | [点击下载 v1.1.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Portable-win-x64.zip) | `AF37805501F48E4A58D98E14CEE570A8D13CE82B9C30978DE66E614D21D811CD` |
+| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `157.23 MB` | [点击下载 v1.1.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Setup-win-x64.exe) | `359197BD7CF3BF4C85FDB5A3A07C93AAD351D06CDBE0ACDA809B5B08419A074F` |
+| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `93.62 MB` | [点击下载 v1.1.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.1.0/CoreForgeStudio-Portable-win-x64.zip) | `B05C929C7B42A6EDD838DBF13E2A714205A5F7B4C924D4764B90F19478F71A0E` |
