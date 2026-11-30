@@ -5,16 +5,16 @@
     <strong>面向 Windows 台式机与游戏本的游戏帧率优化、系统底层调试、CPU / DDR5 内存超频、自动分核负压烤机与《永劫无间》全面优化工具</strong>
   </p>
   <p>
-    <code>v1.2.0</code> ·
+    <code>v1.3.0</code> ·
     <code>Windows 10 / 11 x64</code> ·
     <code>AMD &amp; Intel Desktop / Laptop</code>
   </p>
   <p>
-    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.2.0</strong></a> ·
+    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.3.0</strong></a> ·
     <a href="#快速上手教程">快速上手教程</a> ·
-    <a href="#v120-更新亮点">v1.2.0 更新亮点</a> ·
+    <a href="#v130-更新亮点">v1.3.0 更新亮点</a> ·
     <a href="#核心功能一览">核心功能一览</a> ·
-    <a href="#v120-下载与文件校验">下载与校验</a>
+    <a href="#v130-下载与文件校验">下载与校验</a>
   </p>
 </div>
 
@@ -28,12 +28,12 @@
 
 ---
 
-## v1.2.0 更新亮点
+## v1.3.0 更新亮点
 
-- **CPU 超频 FMax 基线修正与界效分离**：修复主板/CBS 预置正向频偏环境下写入 BIOS 导致的 `FMax` 基线双倍叠加与 `5,600 MHz` 错算，新增坏基线自动自愈与处理器官方加速上限包络校验；区分 BIOS `Auto` 与手动 `PBO Scalar`；右侧遥测明确分离 **「实时频偏」** 与 **「目标频偏」**；修复 `110%` 缩放及窄卡片下预设频率按钮文本截断问题。
-- **内嵌 `PawnIO v2.2.0.0` 全离线自愈与 `WebView2` 引导加固**：重构 `PawnIOLib.dll + Services\PawnIO` 双因素完整性校验，消除半残注册表/单文件造成的假阳性死锁；非 `0 / 3010` 安装退出码自动落回本地签名向导，UAC 取消即停不再重复弹下载框，明确区分就绪 / 需重启 / 需提权 / 校验未过提示，并避免总览页在非管理员或引擎未启动时误报驱动缺失。
-- **核心调度与内核隔离升级**：完善 `FlexCore V1–V9` 调度体验（含 `V7 主核专注` 单主力对齐与 `V9 满血追焦` 二梯队走廊免门槛开放）及 `Reserved CPU Sets` 内核级核心隔离、SMT 半拆核防呆告警。
-- **工程与版本门禁同步**：升级全栈与安装器程序集至 `1.2.0.0`，补充对应回归测试（`588 / 588` 全量单元测试通过）。
+- **FlexCore V7–V9 零抽帧调度引擎与调度规则重构**：重构软绑定首核同簇逃生核簇，确保主/副首核逃生核 100% 互不重叠并避开二梯队 `#3` 线程真核与半拆 SMT1，根除 DPC 中断与笔记本单核热墙引起的抽帧；修复 Windows `TID % N` 模 4 碰撞扎堆缺陷，严格按真 SMT0 错峰分布工作池；升级 `500ms` 细粒度自适应 EWMA 防抖追焦，支持高负载挑战线程突刺唤醒与原主线程休眠当拍零延迟换核；补齐 `forceFullRefresh` 全梯队自愈与纯保留核反作弊回退防护。
+- **全平台异构拓扑与笔记本精准适配**：修复 Intel Core Ultra 100/200 三层异构（`P+E+LP-E`）、Lunar Lake / 折叠型 BIOS 双层无 L3（`P+LP-E`）、AMD Strix Point（`Zen5 + Zen5c`）以及 6 核 AMD / 4P 笔记本自适应双核/单核独享护栏，杜绝中小核数下二梯队/工作池与副首核撞核；修正多处理器组（`>64 LP`）L3 掩码过滤与无 L3 SoC 孤岛独立分组。
+- **防优先级 15 反转与后台净空生态加固**：调整为先写进程优先级再执行线程调度，并以实测进程基准动态计算线程相对提权（`RealTime` 零提权、`High` 温和 `+1` 避让 DWM），严禁对外部 `HIGHEST (+2)` / `TIME_CRITICAL (15)` 音显线程反向降权，并修正 IFEO 预提权启动后停用规则的还原基线；收窄后台 `EcoQoS` 仅作用于双层 E 核混合笔记本，扩展白名单保护 OBS / RTSS / Afterburner / VoiceMeeter / Steam / WeGame / FACEITClient 等关键工具；修复全局隔离与活跃调度规则共存时的后台池互斥防乒乓、跨规则背景核迁移与稳态零磁盘抖动自清。
+- **系统调优重启追踪、前端体验与工程门禁**：新增系统调优需重启项跨开机生效状态追踪与精准开关弹窗文案；优化核心隔离/后台池命名指引、全局字体栈排版并同步前端规则预览同构逻辑；升级全栈与安装器程序集至 `1.3.0.0`（`603 / 603` 全量单元测试通过）。
 
 ---
 
@@ -83,11 +83,11 @@
 
 ---
 
-## v1.2.0 下载与文件校验
+## v1.3.0 下载与文件校验
 
-> 当前最新版本为 **`v1.2.0`**，历史版本可在 [Releases 页面](https://github.com/timexingxin/CoreForgeStudio/releases) 查看。
+> 当前最新版本为 **`v1.3.0`**，历史版本可在 [Releases 页面](https://github.com/timexingxin/CoreForgeStudio/releases) 查看。
 
 | 安装方式 | 文件名 | 大小 | 下载地址 | SHA-256 校验值 |
 |---|---|---|---|---|
-| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `166.83 MB` | [点击下载 v1.2.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.2.0/CoreForgeStudio-Setup-win-x64.exe) | `D09A6825CF3C241295E032DE10EBC17BF8BCD140AA0B4F8D1DD295C20A9C966B` |
-| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.21 MB` | [点击下载 v1.2.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.2.0/CoreForgeStudio-Portable-win-x64.zip) | `C9188C6008FCD4579F4DD6DD3E674FE7D63ECC10D59CA6EF8C9BF9BFD35BE8ED` |
+| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `166.93 MB` | [点击下载 v1.3.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.3.0/CoreForgeStudio-Setup-win-x64.exe) | `D6EBD236C1854E79EB579A45011BB4B6D1A141A88478BB327892E8EABE8CAF92` |
+| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.30 MB` | [点击下载 v1.3.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.3.0/CoreForgeStudio-Portable-win-x64.zip) | `58793ADFA111E8F547C4B0E2104EE4DF442A8CDC76D0C3C121992563E08F7C05` |
