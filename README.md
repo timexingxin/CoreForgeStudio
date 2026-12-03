@@ -123,5 +123,5 @@
 
 | 安装方式 | 文件名 | 大小 | 下载地址 | SHA-256 校验值 |
 | :--- | :--- | :--- | :--- | :--- |
-| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `166.93 MB` | [下载 v1.3.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.3.0/CoreForgeStudio-Setup-win-x64.exe) | `D6EBD236C1854E79EB579A45011BB4B6D1A141A88478BB327892E8EABE8CAF92` |
-| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.30 MB` | [下载 v1.3.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.3.0/CoreForgeStudio-Portable-win-x64.zip) | `58793ADFA111E8F547C4B0E2104EE4DF442A8CDC76D0C3C121992563E08F7C05` |
+| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `167.02 MB` | [下载 v1.3.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.3.0/CoreForgeStudio-Setup-win-x64.exe) | `2B94124D41D8EB479A696C23DD08E6DB12C47D6EFB290404AD15474169A05FBD` |
+| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.40 MB` | [下载 v1.3.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.3.0/CoreForgeStudio-Portable-win-x64.zip) | `962977DE7B0CE76547EED03064FFFD585489EBFCF272F002883A388358F2E4DB` |
