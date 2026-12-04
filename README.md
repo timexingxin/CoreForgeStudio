@@ -8,14 +8,14 @@
     CPU 超频与自动分核寻优 · DDR5 精细时序调校 ·「凝锋 / 双擎 / 穹顶 / 磐阵」四档核心调度 · 0.5000 ms 时钟守护 · 一键快照回滚
   </p>
   <p>
-    <code>v1.4.0</code> ·
+    <code>v1.5.0</code> ·
     <code>Windows 10 / 11 x64</code> ·
     <code>AMD &amp; Intel · Desktop &amp; Laptop</code> ·
     <code>内置 WebView2 与 PawnIO 驱动</code>
   </p>
   <p>
-    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.4.0</strong></a> ·
-    <a href="#v140-更新亮点">v1.4.0 更新亮点</a> ·
+    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.5.0</strong></a> ·
+    <a href="#v150-更新亮点">v1.5.0 更新亮点</a> ·
     <a href="#全新版本实机预览">实机界面预览</a> ·
     <a href="#自研核心调度引擎凝锋--双擎--穹顶--磐阵">四档核心调度</a> ·
     <a href="#官方下载与文件校验sha-256">下载与校验</a> ·
@@ -25,16 +25,17 @@
 
 ---
 
-## v1.4.0 更新亮点
+## v1.5.0 更新亮点
 
-- **四大核心调度模式正式成型**：
-  - **全新「磐阵 · 纯核零扰」**：免进 BIOS 实现单游戏纯物理真核阵列，彻底消除同核超线程（SMT1）对 L1/L2 缓存与前端执行端口的争抢，稳控高帧竞技 **1% / 0.1% Low** 帧时曲线；后台核心仍保留完整超线程，边游戏边开浏览器/语音不掉帧。
-  - **全面重构「双擎 · 异核并驱」**：采用热解耦同簇双轨 + 双向防互换护盾 + 零二梯队侵入的全宽自由工作池；稳态下将普通工作线程放权交还给 DX12 / UE5 / 寒霜引擎原生 Job-System 自由窃取，进一步降低宿主句柄轮询开销。
-  - **旗舰「穹顶 · 全域追焦」**：双轨金核独占 + 二梯队双真核走廊 + 全域 HighQoS 与动态梯队提权，面向 8 核及以上桌面旗舰与旗舰游戏本的默认全能方案。
-  - **轻量「凝锋 · 单核独占」**：单金核独占主线程 + 次席渲染软走廊且不缩水工作池，面向 4P / 6 核紧凑平台与强单核网游。
-- **独立系统设置中心与三套视觉主题**：右上角一键直达设置中心，支持**浅色工作台 / 曜石黑 / 深海蓝（Midnight）**无缝切换与系统标题栏沉浸联动、DPI 缩放与物理分辨率识别、托盘低占用与对局免打扰策略。
-- **启动自动检查更新与同版本一次性公告弹窗**：启动后在后台静默核对 GitHub Releases，发现新版本时同一版本号仅弹出更新公告一次；开启游戏免打扰时自动延后弹窗，并可在设置页随时手动复查或开关。
-- **非 X3D 双 CCD 单簇引导与反作弊混合保留核回退加固**：针对 12–16 核非 X3D 双 CCD 平台提供单 CCD0 竞技选核引导；当系统启用内核保留核且反作弊拦截显式保留首核时，回退链路完整复用同 CCD 热距规则并在纯核工作池不足时自动恢复公共核超线程兜底，确保持续稳态收窄。
+- **应用内一键下载、SHA-256 强校验与原位覆盖升级**：
+  - **免手动解压覆盖**：在更新公告弹窗与 **系统设置 → 软件更新** 面板中自动识别当前运行形态（安装版 / 绿色便携版），提供一键下载、断点续传、进度条与实时网速显示；安装版静默执行原位升级（`--wait-pid` 优雅等待宿主退出），绿色便携版自动热替换并**完整保留 `engines\` 外部工具目录与全部用户配置/快照**，升级后自动重启新版。
+  - **供应链安全与国内加速镜像**：自动解析 GitHub Release 表格中的 64 位 **SHA-256** 校验值并强制核验包体完整性（支持 GitHub 官方直连与白名单加速镜像切换；校验失败立即删除并阻断执行），全新安全 Markdown 排版清晰呈现更新亮点与校验明细。
+- **Intel Core Ultra 200S（265KF 等）/ 混合架构与 OEM 主板全面修复**：
+  - 新增原生 Intel MSR 读数、PL1/PL2 功耗墙与热/电节流状态识别、P/E/LP-E 混合核心拓扑精准映射与专属 Intel CPU 调校工作台；同步完善各大品牌与 OEM 主板支持目录与安全边界校验，彻底消除 Intel 平台误触发 AMD 路径或读数缺失问题。
+- **整机流畅度重构与 0Hz 根组件零抖动渲染**：
+  - 重构全栈遥测订阅与前端状态分发，将高频遥测帧隔离下沉至局部展示组件，实现主框架 0Hz 重渲染；新增 `CoreWebView2` 环境启动并行预热、非窗体 RPC 全线程池卸载与硬件合成级过渡动画，显著缩短首屏显示耗时并降低后台与托盘资源占用。
+- **CPU 超频负压（Curve Optimizer）与 Auto-OC 全面重构 + 全仓稳定性加固**：
+  - 全新模块化 CPU 调校界面（实时遥测卡、分核矩阵、内置快速核验条与 Auto-OC 控制台），加固 5 阶段自动分核寻优、开机 BIOS 基线频偏保留、WHEA 崩溃恢复与原子快照写入，并扩展多游戏 FlexCore 核心调度规则稳定性。
 
 ---
 
@@ -64,11 +65,11 @@
 
 > 一站式编排游戏专属核池、**「凝锋 / 双擎 / 穹顶 / 磐阵」**四档核心调度策略、CPU / GPU / 内存 / I/O 四维优先级回读核验与多游戏规则持久保持。
 
-### 3. 系统设置中心 · 深海蓝主题与启动自动检查更新
+### 3. 系统设置中心 · 深海蓝主题与应用内一键覆盖更新
 
 ![CoreForge Studio 深海蓝系统设置中心](assets/settings-midnight.png)
 
-> 支持 **深海蓝 / 曜石黑 / 浅色** 三套主题无缝切换、DPI 缩放与物理分辨率识别、托盘低占用与对局免打扰、**当前版本 `1.4.0`** 显示及**「启动时自动检查更新并提醒」**开关。
+> 支持 **深海蓝 / 曜石黑 / 浅色** 三套主题无缝切换、DPI 缩放与物理分辨率识别、托盘低占用与对局免打扰、**当前版本 `1.5.0`** 识别、启动自动检查更新及**应用内一键下载、SHA-256 校验与原位覆盖安装**。
 
 ---
 
@@ -110,7 +111,7 @@
 ### 4. 现代化桌面体验与后台守护
 - **三套视觉主题**：支持 **浅色工作台 / 曜石黑 / 深海蓝（Midnight）** 一键切换，随动系统窗口沉浸标题栏。
 - **低开销托盘驻留**：支持开机自动启动、静默进托盘、托盘自动降频遥测并回收 WebView2 内存，以及对局运行期间免打扰静默常规提示。
-- **整机方案脱敏迁移与自动更新提醒**：一键导入 / 导出脱敏 `.cfprofile` 整机配置（含 CPU CO + DDR5 时序 + 核心调度规则），内置 **GitHub Releases** 启动自动检查更新与同版本一次性公告弹窗。
+- **整机方案脱敏迁移与应用内一键升级**：一键导入 / 导出脱敏 `.cfprofile` 整机配置（含 CPU CO + DDR5 时序 + 核心调度规则），内置 **GitHub Releases** 启动自动检查、安全 Markdown 公告与一键下载校验原位覆盖安装（支持加速镜像与断点续传）。
 
 ---
 
@@ -133,12 +134,12 @@
 
 ## 官方下载与文件校验（SHA-256）
 
-> 当前公开 Release 版本为 **`v1.4.0`**；全部历史版本及后续新版本均可在 [GitHub Releases](https://github.com/timexingxin/CoreForgeStudio/releases) 页面获取，或直接在客户端右上角 **设置 → 软件更新** 中一键检查下载。
+> 当前公开 Release 版本为 **`v1.5.0`**；全部历史版本及后续新版本均可在 [GitHub Releases](https://github.com/timexingxin/CoreForgeStudio/releases) 页面获取，或直接在客户端右上角 **设置 → 软件更新** 中一键下载校验并原位覆盖升级。
 
 | 安装方式 | 文件名 | 精确大小 | 下载地址 | SHA-256 校验值 |
 | :--- | :--- | :--- | :--- | :--- |
-| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `167.03 MB`（`175,145,352` 字节） | [下载 v1.4.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.4.0/CoreForgeStudio-Setup-win-x64.exe) | `478F0CC980F27F6556FEEFF9AD2188CFD2AECC1EE8D803818383C1F9539A155D` |
-| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.41 MB`（`103,189,194` 字节） | [下载 v1.4.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.4.0/CoreForgeStudio-Portable-win-x64.zip) | `F3CE1BA81C0B9E8539665E15EC879ECEFB6BEBCB296630662545B9EC4D93F040` |
+| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `167.16 MB`（`175,282,056` 字节） | [下载 v1.5.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.5.0/CoreForgeStudio-Setup-win-x64.exe) | `F113DF9CD845941A6D67AC32E74306D7D4FD3773BBCE6BD1CF5242541732E692` |
+| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.54 MB`（`103,324,788` 字节） | [下载 v1.5.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.5.0/CoreForgeStudio-Portable-win-x64.zip) | `F39AA47A9319E2EEEE6B155C71F70213A91BD568AD106C544FEC36B7FC52B1A3` |
 
 ---
 
