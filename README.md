@@ -8,14 +8,14 @@
     CPU 超频与自动分核寻优 · DDR5 精细时序调校 ·「凝锋 / 双擎 / 穹顶 / 磐阵」四档核心调度 · 0.5000 ms 时钟守护 · 一键快照回滚
   </p>
   <p>
-    <code>v1.5.2</code> ·
+    <code>v1.5.3</code> ·
     <code>Windows 10 / 11 x64</code> ·
     <code>AMD &amp; Intel · Desktop &amp; Laptop</code> ·
     <code>内置 WebView2 与 PawnIO 驱动</code>
   </p>
   <p>
-    <a href="https://github.com/timexingxin/Syrgrid/releases/latest"><strong>立即下载 v1.5.2</strong></a> ·
-    <a href="#v152-更新亮点">v1.5.2 更新亮点</a> ·
+    <a href="https://github.com/timexingxin/Syrgrid/releases/latest"><strong>立即下载 v1.5.3</strong></a> ·
+    <a href="#v153-更新亮点">v1.5.3 更新亮点</a> ·
     <a href="#全新版本实机预览">实机界面预览</a> ·
     <a href="#自研核心调度引擎凝锋--双擎--穹顶--磐阵">四档核心调度</a> ·
     <a href="#官方下载与文件校验sha-256">下载与校验</a> ·
@@ -25,17 +25,18 @@
 
 ---
 
-## v1.5.2 更新亮点
+## v1.5.3 更新亮点
 
-- **Intel 超频与功耗墙全栈写入链路（PawnIO MSR / OC Mailbox / Intel XTU）**：
-  - 集成官方签名 `PawnIO.Modules` v0.2.12 `IntelMSR.bin` 并与 LHM 只读句柄协同工作：支持 `MSR 0x610`（`PL1` / `PL2` / `Tau` 读改写，严禁置位 Bit 63 Lock）、`MSR 0x150` OC Mailbox（`Core / Cache / SA` 电压偏移写入与立即回读核验）、`0x1AD / 0x650 / 0x620`（P-Core / E-Core / Ring 倍频调节）及安全边界红线校验，支持一键还原基线、`intel-oc` 写前快照与 `StartupCpuGuard` 45s 崩溃熔断开机自动恢复。
-  - 新增 **Intel XTU 联动桥接**：自动探测 `XTU3SERVICE`、`ProfilesApi.dll`（32 位安全编码调用）与 `XtuCLI.exe`，支持在工作台内直接应用 XTU 配置文件或一键启动官方 Intel XTU。
-- **Arrow Lake（Core Ultra 200S）识别修正与 OEM 解锁主板精准分流**：
-  - 修复带 `(TM)` 标识的处理器（如 `Intel(R) Core(TM) Ultra 7 265KF`）未能命中 Arrow Lake 专属 DLVR / V/F 指引的问题；主板支持目录与工作台现基于实测 `PL_LOCK` / `OC_LOCK` 状态分流展示——戴尔 / Alienware `01CVX5` 等未锁定固件不再误报“通常会锁定”，而是直接解锁交互式功耗墙与超频调节并附带后台软件覆写提醒。
-- **FlexCore 核心调度加固与全量测试门禁通过**：
-  - 进一步加固多游戏并发核心调度规则与前后台边界，全仓 `CoreForge.Core.Tests`（556 项）与 `CoreForge.Engine.Tests`（222 项）全部通过，可直接通过客户端 **设置 → 软件更新** 一键校验升级。
-- **历史基线延续（v1.5.1）**：
-  - 完整保留 **Syrgrid** 品牌与无缝继承配置、游戏前台静默 Ring0 遥测、「凝锋 / 双擎 / 穹顶 / 磐阵」四档调度、工具套件一键配齐与 SHA-256 强校验原位升级能力。
+- **「磐阵 · 纯核零扰」（V10）Worker 池防过载与全拓扑双剥离门槛同构闭环**：
+  - 统一后端 `FlexRulePlanner` 与前端策略卡片在单线程纯物理核阵列下的双剥离门槛判定，全面覆盖 9800X3D 7 核纯保留核、Arrow Lake 无超线程 6P/7P、8 核全核及混合保留核拓扑，防止紧凑物理核场景下 Worker 池被过度收缩。
+- **反作弊内核句柄拦截 Tier-3 软回退与热路径零分配加固**：
+  - 针对 Vanguard / EAC / ACE 句柄剥离场景细化 Tier-3 释放判定，仅在被剥离出 Worker 池的首核异常时精准回退，并为稳态放权路径补齐首核健康校验；同时对热路径 CPU Set 比较采用 `stackalloc Span<uint>` 零堆分配优化。
+- **窗口最小化 WebView2 真正低功耗挂起与状态即时同步**：
+  - 最小化时先隐藏 WebView2 再异步执行 `TrySuspendAsync` 真正挂起渲染进程，复核恢复竞态并拦截后台遥测泵回流；窗口恢复可见后自动补刷核心调度状态与规则列表，规则模式变更均在锁外安全推送 `flex.statusChanged`。
+- **SMU PM-Table 缓存失效加固与全量测试门禁通过**：
+  - 优化 `SmuAdapter` 500ms PM-Table 缓存管理，清零与失败返回前强制失效缓存以杜绝全 0 脏读，并将清零移入重试循环；全仓 `CoreForge.Core.Tests`（558 项）与 `CoreForge.Engine.Tests`（224 项，共 782 项）全部通过，支持客户端 **设置 → 软件更新** 一键校验升级。
+- **历史基线延续（v1.5.2）**：
+  - 完整保留 Intel 超频与功耗墙全栈写入链路（PawnIO MSR / OC Mailbox / Intel XTU）、Arrow Lake 识别与 OEM 未锁主板精准分流、「凝锋 / 双擎 / 穹顶 / 磐阵」四档核心调度与 SHA-256 强校验原位升级能力。
 
 ---
 
@@ -69,7 +70,7 @@
 
 ![Syrgrid 深海蓝系统设置中心](assets/settings-midnight.png)
 
-> 支持 **深海蓝 / 曜石黑 / 浅色** 三套主题无缝切换、DPI 缩放与物理分辨率识别、托盘低占用与对局免打扰、**当前版本 `1.5.2`** 识别、启动自动检查更新及**应用内一键下载、SHA-256 校验与原位覆盖安装**。
+> 支持 **深海蓝 / 曜石黑 / 浅色** 三套主题无缝切换、DPI 缩放与物理分辨率识别、托盘低占用与对局免打扰、**当前版本 `1.5.3`** 识别、启动自动检查更新及**应用内一键下载、SHA-256 校验与原位覆盖安装**。
 
 ---
 
@@ -134,12 +135,12 @@
 
 ## 官方下载与文件校验（SHA-256）
 
-> 当前公开 Release 版本为 **`v1.5.2`**；全部历史版本及后续新版本均可在 [GitHub Releases](https://github.com/timexingxin/Syrgrid/releases) 页面获取，或直接在客户端右上角 **设置 → 软件更新** 中一键下载校验并原位覆盖升级。
+> 当前公开 Release 版本为 **`v1.5.3`**；全部历史版本及后续新版本均可在 [GitHub Releases](https://github.com/timexingxin/Syrgrid/releases) 页面获取，或直接在客户端右上角 **设置 → 软件更新** 中一键下载校验并原位覆盖升级。
 
 | 安装方式 | 文件名 | 精确大小 | 下载地址 | SHA-256 校验值 |
 | :--- | :--- | :--- | :--- | :--- |
-| **单文件快速安装包（推荐）** | `Syrgrid-Setup-win-x64.exe` | `167.25 MB`（`175,374,728` 字节） | [下载 v1.5.2 安装包](https://github.com/timexingxin/Syrgrid/releases/download/v1.5.2/Syrgrid-Setup-win-x64.exe) | `858DE71DA73F68169987D4662850D7A3562483F27BCD9B179C5D2877E4EBCFC9` |
-| **绿色免安装压缩包** | `Syrgrid-Portable-win-x64.zip` | `98.63 MB`（`103,417,248` 字节） | [下载 v1.5.2 绿色版](https://github.com/timexingxin/Syrgrid/releases/download/v1.5.2/Syrgrid-Portable-win-x64.zip) | `68FC6B3304795095D40F6E4115FE7A553B058CDA5AA2B0CAB00FE8694305B93C` |
+| **单文件快速安装包（推荐）** | `Syrgrid-Setup-win-x64.exe` | `167.25 MB`（`175,375,752` 字节） | [下载 v1.5.3 安装包](https://github.com/timexingxin/Syrgrid/releases/download/v1.5.3/Syrgrid-Setup-win-x64.exe) | `AD337CEF7484648FCCEA8E651B863D8CC8A1E3DEDE47FA63EB9A82CDB93943DB` |
+| **绿色免安装压缩包** | `Syrgrid-Portable-win-x64.zip` | `98.63 MB`（`103,418,490` 字节） | [下载 v1.5.3 绿色版](https://github.com/timexingxin/Syrgrid/releases/download/v1.5.3/Syrgrid-Portable-win-x64.zip) | `91EAF98462FB57E9EA470EDBF0035570ABC6F3759138FFF93A9D004F41EF33D7` |
 
 ---
 
