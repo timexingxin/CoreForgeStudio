@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="assets/logo.png" width="128" alt="CoreForge Studio Logo" />
-  <h1>CoreForge Studio</h1>
+  <img src="assets/logo.png" width="128" alt="Syrgrid Logo" />
+  <h1>Syrgrid</h1>
   <p>
     <strong>面向 AMD / Intel Windows 平台的新一代硬件性能工程、自研四档核心调度与全链路电竞低延迟工作台</strong>
   </p>
@@ -8,14 +8,14 @@
     CPU 超频与自动分核寻优 · DDR5 精细时序调校 ·「凝锋 / 双擎 / 穹顶 / 磐阵」四档核心调度 · 0.5000 ms 时钟守护 · 一键快照回滚
   </p>
   <p>
-    <code>v1.5.0</code> ·
+    <code>v1.5.1</code> ·
     <code>Windows 10 / 11 x64</code> ·
     <code>AMD &amp; Intel · Desktop &amp; Laptop</code> ·
     <code>内置 WebView2 与 PawnIO 驱动</code>
   </p>
   <p>
-    <a href="https://github.com/timexingxin/CoreForgeStudio/releases/latest"><strong>立即下载 v1.5.0</strong></a> ·
-    <a href="#v150-更新亮点">v1.5.0 更新亮点</a> ·
+    <a href="https://github.com/timexingxin/Syrgrid/releases/latest"><strong>立即下载 v1.5.1</strong></a> ·
+    <a href="#v151-更新亮点">v1.5.1 更新亮点</a> ·
     <a href="#全新版本实机预览">实机界面预览</a> ·
     <a href="#自研核心调度引擎凝锋--双擎--穹顶--磐阵">四档核心调度</a> ·
     <a href="#官方下载与文件校验sha-256">下载与校验</a> ·
@@ -25,8 +25,13 @@
 
 ---
 
-## v1.5.0 更新亮点
+## v1.5.1 更新亮点
 
+- **品牌升级为 Syrgrid & 客户端底层调度稳定性深度加固**：
+  - 全工作台界面、窗口托盘与安装包全面更名为 **Syrgrid**（保留原有配置目录与快照数据无缝继承）。
+  - **受控游戏前台期间自动静默 Ring0 硬件遥测**：检测到受控游戏处于前台窗口时自动暂停跨核 `RDMSR` / SMU / NVAPI / SMBus 轮询，显著消除全屏竞技时的帧时间尖刺。
+  - **「穹顶」Tier-2 粘滞滞回 & 「磐阵」混合保留核 SMT1 剥离修复**：新增 `1.45x / 3 拍` 二梯队粘滞滞回并即时卸载退位线程 `HighQoS`，消除 `HighQoS` 泄漏与通道拥堵；修复混合 `ReservedCpuSets` 场景下「磐阵」SMT1 剥离误回退、窄域放手与 `hardBind` 30 秒冗余重写。
+  - **零句柄差异采样 & 引擎接入坞三件套内置安装器**：基于 `NtQuerySystemInformation(5)` 跳过未活跃线程 `OpenThread` 轮询；新增装机百宝箱与 `engines\` 内置核心工具套件一键部署能力。
 - **应用内一键下载、SHA-256 强校验与原位覆盖升级**：
   - **免手动解压覆盖**：在更新公告弹窗与 **系统设置 → 软件更新** 面板中自动识别当前运行形态（安装版 / 绿色便携版），提供一键下载、断点续传、进度条与实时网速显示；安装版静默执行原位升级（`--wait-pid` 优雅等待宿主退出），绿色便携版自动热替换并**完整保留 `engines\` 外部工具目录与全部用户配置/快照**，升级后自动重启新版。
   - **供应链安全与国内加速镜像**：自动解析 GitHub Release 表格中的 64 位 **SHA-256** 校验值并强制核验包体完整性（支持 GitHub 官方直连与白名单加速镜像切换；校验失败立即删除并阻断执行），全新安全 Markdown 排版清晰呈现更新亮点与校验明细。
@@ -35,13 +40,13 @@
 - **整机流畅度重构与 0Hz 根组件零抖动渲染**：
   - 重构全栈遥测订阅与前端状态分发，将高频遥测帧隔离下沉至局部展示组件，实现主框架 0Hz 重渲染；新增 `CoreWebView2` 环境启动并行预热、非窗体 RPC 全线程池卸载与硬件合成级过渡动画，显著缩短首屏显示耗时并降低后台与托盘资源占用。
 - **CPU 超频负压（Curve Optimizer）与 Auto-OC 全面重构 + 全仓稳定性加固**：
-  - 全新模块化 CPU 调校界面（实时遥测卡、分核矩阵、内置快速核验条与 Auto-OC 控制台），加固 5 阶段自动分核寻优、开机 BIOS 基线频偏保留、WHEA 崩溃恢复与原子快照写入，并扩展多游戏 FlexCore 核心调度规则稳定性。
+  - 全新模块化 CPU 调校界面（实时遥测卡、分核矩阵、内置快速核验条与 Auto-OC 控制台），加固 5 阶段自动分核寻优、开机 BIOS 基线频偏保留、WHEA 崩溃恢复与原子快照写入，并扩展多游戏核心调度规则稳定性。
 
 ---
 
-## 为什么选择 CoreForge Studio
+## 为什么选择 Syrgrid
 
-多数优化工具只做静态注册表批处理或“一刀切”绑核，高负载下容易引发工作池饥饿、音频/外设输入卡顿甚至与反作弊权限冲突。**CoreForge Studio** 从操作系统内核调度、固件通信接口到游戏渲染链条做了全链路工程重构：
+多数优化工具只做静态注册表批处理或“一刀切”绑核，高负载下容易引发工作池饥饿、音频/外设输入卡顿甚至与反作弊权限冲突。**Syrgrid** 从操作系统内核调度、固件通信接口到游戏渲染链条做了全链路工程重构：
 
 - **自研「凝锋 / 双擎 / 穹顶 / 磐阵」四档核心调度架构**：抛弃粗放锁核逻辑，针对单核网游、DX12/UE5 多核任务图、旗舰综合追焦与极致 `1% / 0.1% Low` 纯物理真核四种负载分别建模，配合 `500 ms` 自适应 EWMA 抗着色器劫持与同簇 DPC 逃生簇，兼顾峰值帧率与帧时一致性。
 - **游戏 + 浏览器/音视频并发防卡顿**：为交互式浏览器（Chrome / Edge 等）、语音通信与录屏组件划分免饥饿伴生池与 EcoQoS 豁免边界，解决单核压爆导致的“边打游戏边看视频/直播两边一卡一卡”。
@@ -55,21 +60,21 @@
 
 ### 1. 硬件总览、实时遥测与赛博防坑体检（浅色工作台）
 
-![CoreForge Studio 硬件总览看板](assets/overview.png)
+![Syrgrid 硬件总览看板](assets/overview.png)
 
 > 开机首屏呈现整机硬件指纹、**赛博防坑体检评分**、实时核心频率 / 有效时钟防拉伸波形、分核负压（CO）与体质金核分布；右上角齿轮按钮直达系统设置中心。
 
 ### 2. 自研四档核心调度工作台 · 凝锋 / 双擎 / 穹顶 / 磐阵
 
-![CoreForge Studio 四档核心调度工作台](assets/scheduler.png)
+![Syrgrid 四档核心调度工作台](assets/scheduler.png)
 
 > 一站式编排游戏专属核池、**「凝锋 / 双擎 / 穹顶 / 磐阵」**四档核心调度策略、CPU / GPU / 内存 / I/O 四维优先级回读核验与多游戏规则持久保持。
 
 ### 3. 系统设置中心 · 深海蓝主题与应用内一键覆盖更新
 
-![CoreForge Studio 深海蓝系统设置中心](assets/settings-midnight.png)
+![Syrgrid 深海蓝系统设置中心](assets/settings-midnight.png)
 
-> 支持 **深海蓝 / 曜石黑 / 浅色** 三套主题无缝切换、DPI 缩放与物理分辨率识别、托盘低占用与对局免打扰、**当前版本 `1.5.0`** 识别、启动自动检查更新及**应用内一键下载、SHA-256 校验与原位覆盖安装**。
+> 支持 **深海蓝 / 曜石黑 / 浅色** 三套主题无缝切换、DPI 缩放与物理分辨率识别、托盘低占用与对局免打扰、**当前版本 `1.5.1`** 识别、启动自动检查更新及**应用内一键下载、SHA-256 校验与原位覆盖安装**。
 
 ---
 
@@ -134,12 +139,12 @@
 
 ## 官方下载与文件校验（SHA-256）
 
-> 当前公开 Release 版本为 **`v1.5.0`**；全部历史版本及后续新版本均可在 [GitHub Releases](https://github.com/timexingxin/CoreForgeStudio/releases) 页面获取，或直接在客户端右上角 **设置 → 软件更新** 中一键下载校验并原位覆盖升级。
+> 当前公开 Release 版本为 **`v1.5.1`**；全部历史版本及后续新版本均可在 [GitHub Releases](https://github.com/timexingxin/Syrgrid/releases) 页面获取，或直接在客户端右上角 **设置 → 软件更新** 中一键下载校验并原位覆盖升级。
 
 | 安装方式 | 文件名 | 精确大小 | 下载地址 | SHA-256 校验值 |
 | :--- | :--- | :--- | :--- | :--- |
-| **单文件快速安装包（推荐）** | `CoreForgeStudio-Setup-win-x64.exe` | `167.16 MB`（`175,282,056` 字节） | [下载 v1.5.0 安装包](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.5.0/CoreForgeStudio-Setup-win-x64.exe) | `F113DF9CD845941A6D67AC32E74306D7D4FD3773BBCE6BD1CF5242541732E692` |
-| **绿色免安装压缩包** | `CoreForgeStudio-Portable-win-x64.zip` | `98.54 MB`（`103,324,788` 字节） | [下载 v1.5.0 绿色版](https://github.com/timexingxin/CoreForgeStudio/releases/download/v1.5.0/CoreForgeStudio-Portable-win-x64.zip) | `F39AA47A9319E2EEEE6B155C71F70213A91BD568AD106C544FEC36B7FC52B1A3` |
+| **单文件快速安装包（推荐）** | `Syrgrid-Setup-win-x64.exe` | `167.18 MB`（`175,299,464` 字节） | [下载 v1.5.1 安装包](https://github.com/timexingxin/Syrgrid/releases/download/v1.5.1/Syrgrid-Setup-win-x64.exe) | `D54BB201A4D71F6546D079F27A3A1C25826FB332C47437B06E67C3C9386BC7F6` |
+| **绿色免安装压缩包** | `Syrgrid-Portable-win-x64.zip` | `98.55 MB`（`103,342,125` 字节） | [下载 v1.5.1 绿色版](https://github.com/timexingxin/Syrgrid/releases/download/v1.5.1/Syrgrid-Portable-win-x64.zip) | `76ECA11222D073AE9FFD5B046A0CD37BFF3FB87DFCF6EA4BE3E81DD73781A9BA` |
 
 ---
 
